@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>💛 ብሌንዬ የኔ ቆንጆ — ለአንቺ የተሰራ ስጦታ 🌹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #05050b;
+      --gold: #ffd57e;
+      --rose: #ff5c8a;
+      --pink-soft: #ffd6e4;
+      --glass: rgba(18, 14, 28, 0.62);
+      --glass-border: rgba(255, 209, 148, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #130b1c 0%, #07060f 55%, #030307 100%);
+      color: #fff;
+      font-family: "Noto Sans Ethiopic", "Nyala", "Ebrima", system-ui, -apple-system, sans-serif;
+      touch-action: manipulation;
+    }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Entrance Overlay */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background: radial-gradient(circle at 50% 40%, rgba(36, 12, 34, 0.96), rgba(5, 4, 10, 0.99));
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-heart {
+      font-size: 62px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 0 24px rgba(255, 92, 138, 0.8));
+      animation: heartbeat 1.55s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.18); }
+      34% { transform: scale(1.03); }
+      52% { transform: scale(1.14); }
+      72% { transform: scale(1); }
+    }
+
+    .intro-title {
+      font-size: clamp(1.7rem, 5.8vw, 2.5rem);
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 0 22px rgba(255, 213, 126, 0.55);
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .intro-sub {
+      font-size: clamp(0.95rem, 3.6vw, 1.1rem);
+      color: var(--pink-soft);
+      max-width: 390px;
+      line-height: 1.75;
+      margin-bottom: 30px;
+      opacity: 0.92;
+    }
+
+    #open-btn {
+      border: 1px solid rgba(255, 213, 126, 0.55);
+      background: linear-gradient(135deg, #ff4d79 0%, #c83366 55%, #e68a2e 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: clamp(0.98rem, 3.8vw, 1.12rem);
+      font-weight: 700;
+      padding: 15px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 34px rgba(255, 77, 121, 0.42), 0 0 18px rgba(255, 213, 126, 0.25);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      animation: btnGlow 2.4s ease-in-out infinite;
+    }
+
+    #open-btn:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes btnGlow {
+      0%, 100% { box-shadow: 0 10px 30px rgba(255, 77, 121, 0.4), 0 0 16px rgba(255, 213, 126, 0.22); }
+      50% { box-shadow: 0 12px 42px rgba(255, 77, 121, 0.68), 0 0 28px rgba(255, 213, 126, 0.48); }
+    }
+
+    /* Top UI */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 16px 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .top-actions {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .sound-btn {
+      pointer-events: auto;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffe8c2;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hero-title {
+      font-size: clamp(1.32rem, 5.2vw, 2.05rem);
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      text-shadow: 0 0 18px rgba(255, 213, 126, 0.52), 0 2px 10px rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.4px;
+    }
+
+    .hero-sub {
+      margin-top: 4px;
+      font-family: "Playfair Display", "Noto Sans Ethiopic", serif;
+      font-style: italic;
+      font-size: clamp(0.84rem, 3.2vw, 1.02rem);
+      color: rgba(255, 214, 228, 0.9);
+      text-shadow: 0 0 12px rgba(255, 92, 138, 0.45);
+    }
+
+    /* Bottom UI */
+    .bottom-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10;
+      padding: 0 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      pointer-events: none;
+    }
+
+    .message-box {
+      width: 100%;
+      max-width: 640px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 18px;
+      border-radius: 18px;
+      background: rgba(15, 11, 24, 0.58);
+      border: 1px solid rgba(255, 190, 212, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    #typed-message {
+      font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+      line-height: 1.55;
+      color: #ffe3ec;
+      text-shadow: 0 0 12px rgba(255, 120, 160, 0.35);
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--gold);
+      margin-left: 4px;
+      vertical-align: text-bottom;
+      animation: blink 0.85s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .controls {
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid rgba(255, 213, 126, 0.28);
+      background: rgba(20, 15, 32, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #f8e8ee;
+      font-family: inherit;
+      font-size: clamp(0.78rem, 3.1vw, 0.9rem);
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .ctrl-btn.active {
+      background: linear-gradient(135deg, rgba(255, 77, 121, 0.88), rgba(230, 145, 56, 0.85));
+      border-color: rgba(255, 226, 158, 0.75);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(255, 77, 121, 0.4);
+    }
+
+    .ctrl-btn.letter-btn {
+      border-color: rgba(255, 130, 168, 0.55);
+      background: linear-gradient(135deg, rgba(160, 28, 76, 0.78), rgba(88, 22, 68, 0.84));
+      color: #ffe8f0;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tap-hint {
+      font-size: 0.75rem;
+      color: rgba(255, 226, 178, 0.65);
+      letter-spacing: 0.2px;
+    }
+
+    /* Love Letter Modal */
+    #letter-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(5, 3, 10, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #letter-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .letter-card {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      max-height: 84vh;
+      overflow-y: auto;
+      padding: 26px 22px 22px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(35, 16, 36, 0.96), rgba(14, 10, 24, 0.98));
+      border: 1px solid rgba(255, 213, 126, 0.38);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.7), 0 0 36px rgba(255, 77, 121, 0.2);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.35s ease;
+    }
+
+    #letter-modal.open .letter-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .close-letter {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffdce8;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .letter-header .seal {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .letter-header h2 {
+      font-size: 1.25rem;
+      color: var(--gold);
+      text-shadow: 0 0 12px rgba(255, 213, 126, 0.4);
+    }
+
+    .letter-body {
+      font-size: 0.96rem;
+      line-height: 1.9;
+      color: #fceaf0;
+      text-align: left;
+    }
+
+    .letter-body p {
+      margin-bottom: 12px;
+    }
+
+    .letter-sign {
+      margin-top: 14px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .letter-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    #love-rain-btn {
+      border: 1px solid rgba(255, 224, 155, 0.6);
+      background: linear-gradient(135deg, #ff4d79, #e68a2e);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 11px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 77, 121, 0.45);
+      transition: transform 0.18s ease;
+    }
+
+    #love-rain-btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- Intro Screen -->
+  <div id="intro-overlay">
+    <div class="intro-heart">❤️</div>
+    <h1 class="intro-title">💛 ብሌንዬ የኔ ቆንጆ 💛</h1>
+    <p class="intro-sub">
+      ለአንቺ ብቻ የተዘጋጀ፣ መቼም የማይጠወልግ ትንሽ የፍቅር ስጦታ አለኝ...<br />
+      ድምጹን ከፍ አድርገሽ ክፈቺው 🎵
+    </p>
+    <button id="open-btn">✨ ክፈቺው የኔ ፍቅር (ከድምጽ ጋር 🎵) ✨</button>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="top-actions">
+      <button id="sound-toggle" class="sound-btn">🎵 ድምጽ: በርቷል</button>
+    </div>
+    <div class="hero-title">💛 ብሌንዬ የኔ ቆንጆ 💛</div>
+    <div class="hero-sub">For You — A Flower That Never Wilts ✨</div>
+  </header>
+
+  <!-- Bottom Controls & Messages -->
+  <footer class="bottom-panel">
+    <div class="message-box">
+      <span id="typed-message"></span><span class="cursor-blink"></span>
+    </div>
+    <div class="controls">
+      <button id="mode-rose" class="ctrl-btn active">🌹 3D ቀይ ጽጌረዳ</button>
+      <button id="mode-bouquet" class="ctrl-btn">🌼 የማይጠወልግ ዴይዚ</button>
+      <button id="open-letter" class="ctrl-btn letter-btn">💌 የፍቅር ደብዳቤ</button>
+    </div>
+    <div class="tap-hint">✨ የሚያበሩ ልቦች እንዲፈነዱ ስክሪኑ ላይ ጠቅ (Tap) አድርጊ ✨</div>
+  </footer>
+
+  <!-- Love Letter Modal -->
+  <div id="letter-modal" aria-hidden="true">
+    <div class="letter-card">
+      <button class="close-letter" id="close-letter" aria-label="ዝጋ">✕</button>
+      <div class="letter-header">
+        <div class="seal">💌</div>
+        <h2>ለውዷ ብሌንዬ የኔ ቆንጆ</h2>
+      </div>
+      <div class="letter-body">
+        <p>ብሌንዬ የኔ ቆንጆ፣</p>
+        <p>
+          አንዳንዴ ቃላት በልቤ ውስጥ ያለውን ሁሉ ለመግለጽ ያጥሩኛል። ግን አንድ እውነት ሁሌም ግልጽ ነው — አንቺ ወደ ህይወቴ ከገባሽ ቀን ጀምሮ ቀኖቼ የበለጠ ደምቀዋል፣ ሳቄም ትርጉም አግኝቷል።
+        </p>
+        <p>
+          የእውነተኛ አበባ ውበት በጥቂት ቀናት ሊረግፍ ይችላል፤ እዚህ ላይ ያለው አበባ ግን መቼም አይጠወልግም — ልክ ለአንቺ ያለኝ ፍቅር፣ ክብር እና እንክብካቤ ቀን በቀን እያደገ እንጂ እየቀነሰ እንደማይሄደው ሁሉ።
+        </p>
+        <p>
+          ፈገግታሽ የልቤ ሰላም ነው፣ ድምጽሽ ድካሜን የሚያጠፋ ሙዚቃዬ ነው። በደስታሽም ሆነ በዝምታሽ ጊዜ ሁሌም ጎንሽ መሆን የምፈልገው ሰው እኔ ነኝ።
+        </p>
+        <p>
+          ብሌንዬ፣ ስለ ውብ ልብሽ፣ ስለ ደግነትሽ እና የኔ ስለሆንሽ ከልቤ አመሰግንሻለሁ። ዛሬም፣ ነገም፣ ሁሌም በጣም እወድሻለሁ! 🌹❤️
+        </p>
+        <div class="letter-sign">— ሁሌም ያንቺው 💛</div>
+      </div>
+      <div class="letter-actions">
+        <button id="love-rain-btn">❤️ ልቤን ነካኸው</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("scene");
+      const ctx = canvas.getContext("2d");
+
+      let W = 0, H = 0, DPR = 1;
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * DPR);
+        canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      // =====================================================
+      // 1. ROMANTIC MUSIC ENGINE (Web Audio API: Piano + Strings + Harp)
+      // =====================================================
+      let audioCtx = null;
+      let masterGain = null;
+      let musicTimer = null;
+      let musicPlaying = false;
+      let isMuted = false;
+
+      // Warm romantic progression: Cmaj9 -> Am9 -> Fmaj7 -> G6
+      const chords = [
+        { bass: 130.81, pad: [261.63, 329.63, 392.00, 493.88], arp: [261.63, 329.63, 392.00, 493.88, 523.25, 587.33, 523.25, 392.00] },
+        { bass: 110.00, pad: [220.00, 261.63, 329.63, 392.00], arp: [220.00, 261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 329.63] },
+        { bass: 87.31,  pad: [174.61, 220.00, 261.63, 329.63], arp: [174.61, 220.00, 261.63, 329.63, 440.00, 523.25, 440.00, 329.63] },
+        { bass: 98.00,  pad: [196.00, 246.94, 293.66, 329.63], arp: [196.00, 246.94, 293.66, 392.00, 493.88, 440.00, 392.00, 293.66] }
+      ];
+      const harpScale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66];
+      let stepIndex = 0;
+
+      function initAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.55;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      }
+
+      function playPianoNote(freq, startTime, duration = 2.4, velocity = 0.14) {
+        if (!audioCtx || isMuted) return;
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc1.type = "triangle";
+        osc2.type = "sine";
+        osc1.frequency.setValueAtTime(freq, startTime);
+        osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(2200, startTime);
+        filter.frequency.exponentialRampToValueAtTime(520, startTime + duration);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(velocity, startTime + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+        const g2 = audioCtx.createGain();
+        g2.gain.value = 0.25;
+
+        osc1.connect(filter);
+        osc2.connect(g2);
+        g2.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+
+        osc1.start(startTime);
+        osc2.start(startTime);
+        osc1.stop(startTime + duration + 0.05);
+        osc2.stop(startTime + duration + 0.05);
+      }
+
+      function playStringPad(freqs, startTime, duration = 4.6) {
+        if (!audioCtx || isMuted) return;
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(f, startTime);
+          osc.detune.setValueAtTime((idx % 2 === 0 ? -4 : 4), startTime);
+
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(680, startTime);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(0.022, startTime + 1.1);
+          gain.gain.linearRampToValueAtTime(0.018, startTime + duration - 1.1);
+          gain.gain.exponentialRampToValueAtTime(0.0005, startTime + duration);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain);
+
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.1);
+        });
+      }
+
+      function playHarpSparkle(count = 1) {
+        if (!audioCtx || isMuted) return;
+        const now = audioCtx.currentTime;
+        for (let i = 0; i < count; i++) {
+          const freq = harpScale[Math.floor(Math.random() * harpScale.length)];
+          playPianoNote(freq, now + i * 0.07, 1.5, 0.09);
+        }
+      }
+
+      function startRomanticMusic() {
+        initAudio();
+        if (musicPlaying) return;
+        musicPlaying = true;
+        const stepMs = 560;
+
+        function tick() {
+          if (!musicPlaying) return;
+          if (audioCtx && !isMuted) {
+            const now = audioCtx.currentTime + 0.03;
+            const chordIdx = Math.floor(stepIndex / 8) % chords.length;
+            const noteIdx = stepIndex % 8;
+            const chord = chords[chordIdx];
+
+            if (noteIdx === 0) {
+              playPianoNote(chord.bass, now, 4.2, 0.18);
+              playStringPad(chord.pad, now, 4.7);
+            }
+            const arpFreq = chord.arp[noteIdx];
+            playPianoNote(arpFreq, now, 2.1, noteIdx % 2 === 0 ? 0.13 : 0.095);
+
+            // Occasional high twinkling melody note
+            if (noteIdx === 4 || noteIdx === 6) {
+              playPianoNote(arpFreq * 2, now + 0.04, 1.8, 0.045);
+            }
+          }
+          stepIndex++;
+          musicTimer = setTimeout(tick, stepMs);
+        }
+        tick();
+      }
+
+      // =====================================================
+      // 2. MESSAGES TYPEWRITER
+      // =====================================================
+      const loveMessages = [
+        "ብሌንዬ የኔ ቆንጆ፣ አንቺን ማግኘቴ የህይወቴ ትልቁ ስጦታ ነው 🌹",
+        "አበባ ሊጠወልግ ይችላል፤ ለአንቺ ያለኝ ፍቅር ግን መቼም አያረጅም ✨",
+        "በጨለማው ሰማይ ኮከብ እንደሚያበራ፣ አንቺም የቀኔ ብርሃን ነሽ 💛",
+        "ፈገግታሽ ብቻ ድካሜን ሁሉ የሚያጠፋልኝ ብቸኛው መድኃኒቴ ነው ❤️",
+        "ቃላት ቢያጥሩኝም ልቤ ግን በየትንፋሹ ስምሽን ብቻ ይጠራል 💕",
+        "ዛሬም፣ ነገም፣ ሁሌም — የኔ ምርጫ አንቺ ብቻ ነሽ ብሌንዬ 🤍"
+      ];
+      const tapWords = [
+        "ብሌንዬ ❤️",
+        "የኔ ቆንጆ ✨",
+        "እወድሻለሁ 💕",
+        "የልቤ ሰላም 💛",
+        "የኔ ሁሉ 🌹",
+        "ዘላለሜ 🤍"
+      ];
+
+      const typedEl = document.getElementById("typed-message");
+      let msgIdx = 0;
+      let charIdx = 0;
+      let deleting = false;
+      let pauseTicks = 0;
+
+      function updateTypewriter() {
+        const current = loveMessages[msgIdx];
+        if (!deleting) {
+          if (charIdx < current.length) {
+            charIdx++;
+            typedEl.textContent = current.slice(0, charIdx);
+            setTimeout(updateTypewriter, 52);
+          } else {
+            pauseTicks = 1;
+            setTimeout(() => {
+              deleting = true;
+              updateTypewriter();
+            }, 3400);
+          }
+        } else {
+          if (charIdx > 0) {
+            charIdx -= 2;
+            if (charIdx < 0) charIdx = 0;
+            typedEl.textContent = current.slice(0, charIdx);
+            setTimeout(updateTypewriter, 22);
+          } else {
+            deleting = false;
+            msgIdx = (msgIdx + 1) % loveMessages.length;
+            setTimeout(updateTypewriter, 260);
+          }
+        }
+      }
+
+      // =====================================================
+      // 3. STARS, HEARTS, BURSTS, TRAILS & FLOATING WORDS
+      // =====================================================
+      const stars = Array.from({ length: 110 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.7 + Math.random() * 1.9,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.8 + Math.random() * 2.2
+      }));
+
+      const floatingHearts = Array.from({ length: 20 }, () => createFloatingHeart(true));
+      const burstHearts = [];
+      const trailParticles = [];
+      const floatingTexts = [];
+
+      function createFloatingHeart(randomY = false) {
+        return {
+          x: Math.random() * W,
+          y: randomY ? Math.random() * H : H + 20 + Math.random() * 80,
+          size: 6 + Math.random() * 9,
+          speed: 0.45 + Math.random() * 0.95,
+          sway: 10 + Math.random() * 22,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.35 + Math.random() * 0.45,
+          color: ["#ff4d79", "#ff85a2", "#ffb3c6", "#ffd57e"][Math.floor(Math.random() * 4)]
+        };
+      }
+
+      function drawHeartShape(x, y, size, color, alpha = 1, rot = 0) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.06;
+        ctx.moveTo(0, -3 * s);
+        ctx.bezierCurveTo(5 * s, -12 * s, 18 * s, -6 * s, 0, 11 * s);
+        ctx.bezierCurveTo(-18 * s, -6 * s, -5 * s, -12 * s, 0, -3 * s);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function spawnBurst(x, y, count = 18, withWord = true) {
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1.6 + Math.random() * 5.2;
+          burstHearts.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 1.4,
+            size: 6 + Math.random() * 10,
+            life: 1,
+            decay: 0.014 + Math.random() * 0.014,
+            rot: (Math.random() - 0.5) * 0.7,
+            color: ["#ff4d79", "#ff85a2", "#ffd57e", "#fff0c4"][Math.floor(Math.random() * 4)]
+          });
+        }
+        if (withWord) {
+          floatingTexts.push({
+            x,
+            y: y - 14,
+            text: tapWords[Math.floor(Math.random() * tapWords.length)],
+            life: 1,
+            vy: -1.1
+          });
+        }
+      }
+
+      function triggerLoveRain() {
+        playHarpSparkle(5);
+        for (let i = 0; i < 42; i++) {
+          setTimeout(() => {
+            const rx = Math.random() * W;
+            const ry = Math.random() * (H * 0.45);
+            spawnBurst(rx, ry, 5, i % 6 === 0);
+          }, i * 55);
+        }
+      }
+
+      // =====================================================
+      // 4. SCENE 1: 3D GLOWING RED ROSE (ASCII / LUMINANCE PARTICLES)
+      // =====================================================
+      const ASCII_CHARS = " .:-=+*#%@08$";
+      let rosePoints = [];
+
+      function buildRoseModel() {
+        const pts = [];
+        // Petals
+        const rSteps = 12;
+        const tSteps = 135;
+        for (let i = 1; i <= rSteps; i++) {
+          const r = i / rSteps;
+          for (let j = 0; j < tSteps; j++) {
+            const theta = (j / tSteps) * 14.0 * Math.PI;
+            const modT = (3.6 * theta) % (2.0 * Math.PI);
+            const x = 1.0 - 0.5 * Math.pow(1.25 * Math.pow(1.0 - modT / Math.PI, 2) - 0.25, 2);
+            const phi = (Math.PI / 2.0) * Math.exp(-theta / (8.0 * Math.PI));
+            const y = 1.95653 * r * r * Math.pow(1.27689 * r - 1.0, 2) * Math.sin(phi);
+            const rad = x * (r * Math.sin(phi) + y * Math.cos(phi));
+
+            const px = rad * Math.sin(theta);
+            const pz = rad * Math.cos(theta);
+            const py = x * (r * Math.cos(phi) - y * Math.sin(phi)) * 0.92 + 0.22;
+            const shade = Math.min(1, Math.max(0.18, 0.25 + 0.75 * r));
+            pts.push({ px, py, pz, kind: "petal", shade, r });
+          }
+        }
+        // Stem
+        for (let k = 0; k < 56; k++) {
+          const t = k / 55;
+          const sy = 0.14 - t * 1.45;
+          const sx = 0.08 * Math.sin(t * 2.9);
+          const sz = 0.05 * Math.cos(t * 2.9);
+          pts.push({ px: sx, py: sy, pz: sz, kind: "stem", shade: 0.8 });
+          pts.push({ px: sx + 0.024, py: sy, pz: sz, kind: "stem", shade: 0.58 });
+        }
+        // Leaves
+        [[-1, -0.45], [1, -0.78]].forEach(([side, startY]) => {
+          for (let ui = 0; ui < 14; ui++) {
+            const u = ui / 13;
+            for (let vi = -3; vi <= 3; vi++) {
+              const v = vi / 3;
+              const width = Math.sin(u * Math.PI) * 0.19;
+              const lx = side * (0.06 + u * 0.54);
+              const ly = startY + u * 0.22 + v * width * 0.52 - u * u * 0.14;
+              const lz = v * width * 0.65;
+              pts.push({ px: lx, py: ly, pz: lz, kind: "leaf", shade: 0.45 + 0.5 * u, side });
+            }
+          }
+        });
+        rosePoints = pts;
+      }
+      buildRoseModel();
+
+      function draw3DRose(timeSec, modeTime) {
+        const bloom = Math.min(1, 0.25 + modeTime * 0.42);
+        const angleY = timeSec * 0.58;
+        const tiltX = 0.40;
+        const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+        const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+
+        const cx = W * 0.5;
+        const cy = H * 0.46;
+        const baseScale = Math.min(W * 0.48, H * 0.34);
+
+        // Warm red ambient aura behind rose head
+        const aura = ctx.createRadialGradient(cx, cy - baseScale * 0.22, 8, cx, cy - baseScale * 0.22, baseScale * 0.95);
+        aura.addColorStop(0, "rgba(255, 45, 95, 0.26)");
+        aura.addColorStop(0.5, "rgba(180, 15, 55, 0.10)");
+        aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(cx, cy - baseScale * 0.22, baseScale * 0.95, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Project & sort back-to-front
+        const projected = [];
+        for (let i = 0; i < rosePoints.length; i++) {
+          const p = rosePoints[i];
+          const bScale = p.kind === "petal" ? (0.38 + 0.62 * bloom) : 1;
+          const x0 = p.px * bScale;
+          const y0 = p.kind === "petal" ? (p.py * (0.6 + 0.4 * bloom)) : p.py;
+          const z0 = p.pz * bScale;
+
+          const rx = x0 * cosY - z0 * sinY;
+          const rz = x0 * sinY + z0 * cosY;
+          const ry = y0 * cosX - rz * sinX;
+          const rz2 = y0 * sinX + rz * cosX;
+
+          const zCam = rz2 + 3.4;
+          if (zCam <= 0.4) continue;
+          const persp = (baseScale * 2.45) / zCam;
+          const sx = cx + rx * persp;
+          const sy = cy - ry * persp;
+          projected.push({ sx, sy, z: rz2, p });
+        }
+
+        projected.sort((a, b) => a.z - b.z);
+
+        const fontSize = Math.max(9, Math.min(13, Math.round(baseScale * 0.052)));
+        ctx.font = `700 ${fontSize}px monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        for (let i = 0; i < projected.length; i++) {
+          const item = projected[i];
+          const depthLight = Math.max(0, Math.min(1, (item.z + 0.95) / 1.9));
+          const lum = Math.max(0, Math.min(1, item.p.shade * 0.62 + depthLight * 0.48));
+
+          if (item.p.kind === "petal") {
+            const ch = ASCII_CHARS[Math.floor(lum * (ASCII_CHARS.length - 1))];
+            const r = Math.round(135 + lum * 120);
+            const g = Math.round(14 + lum * lum * 92);
+            const b = Math.round(38 + Math.pow(lum, 1.8) * 105);
+            ctx.fillStyle = `rgb(${r},${g},${b})`;
+            ctx.fillText(ch, item.sx, item.sy);
+          } else if (item.p.kind === "stem") {
+            const g = Math.round(120 + lum * 105);
+            ctx.fillStyle = `rgb(42,${g},78)`;
+            ctx.fillText("|", item.sx, item.sy);
+          } else {
+            const g = Math.round(110 + lum * 115);
+            ctx.fillStyle = `rgb(36,${g},68)`;
+            ctx.fillText(item.p.side > 0 ? "/" : "\\", item.sx, item.sy);
+          }
+        }
+      }
+
+      // =====================================================
+      // 5. SCENE 2: FOREVER DAISY BOUQUET WITH GOLDEN RIBBON
+      // =====================================================
+      const daisyLayout = [
+        { ox:  0.00, oy: -0.96, rad: 0.25, delay: 0.06 },
+        { ox: -0.34, oy: -0.84, rad: 0.22, delay: 0.16 },
+        { ox:  0.34, oy: -0.83, rad: 0.23, delay: 0.25 },
+        { ox: -0.58, oy: -0.60, rad: 0.20, delay: 0.34 },
+        { ox:  0.58, oy: -0.59, rad: 0.21, delay: 0.43 },
+        { ox: -0.17, oy: -0.58, rad: 0.24, delay: 0.52 },
+        { ox:  0.20, oy: -0.57, rad: 0.24, delay: 0.61 },
+        { ox: -0.41, oy: -0.34, rad: 0.21, delay: 0.70 },
+        { ox:  0.42, oy: -0.34, rad: 0.21, delay: 0.79 },
+        { ox:  0.01, oy: -0.32, rad: 0.23, delay: 0.88 },
+        { ox: -0.66, oy: -0.22, rad: 0.16, delay: 0.96 }
+      ];
+
+      function drawDaisy(x, y, radius, bloom, sway) {
+        if (bloom <= 0.02) return;
+        const r = radius * bloom;
+        const cx = x + sway;
+        const cy = y;
+
+        // Soft warm glow behind flower
+        const glow = ctx.createRadialGradient(cx, cy, r * 0.15, cx, cy, r * 1.25);
+        glow.addColorStop(0, "rgba(255, 214, 128, 0.24)");
+        glow.addColorStop(1, "rgba(255, 214, 128, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 1.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Two layers of lush daisy petals
+        const layers = [
+          { count: 14, fill: "#d8b878", stroke: "#a07e42", offset: 0.19, scale: 0.96 },
+          { count: 16, fill: "#fff7e2", stroke: "#e5ca92", offset: 0.00, scale: 1.00 }
+        ];
+        layers.forEach((layer) => {
+          for (let i = 0; i < layer.count; i++) {
+            const ang = (i / layer.count) * Math.PI * 2 + layer.offset + sway * 0.01;
+            const len = r * layer.scale;
+            const wid = r * 0.175;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(ang);
+            ctx.beginPath();
+            ctx.moveTo(r * 0.16, 0);
+            ctx.quadraticCurveTo(len * 0.55, -wid, len, 0);
+            ctx.quadraticCurveTo(len * 0.55, wid, r * 0.16, 0);
+            ctx.fillStyle = layer.fill;
+            ctx.strokeStyle = layer.stroke;
+            ctx.lineWidth = 0.8;
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+
+        // Golden pollen center
+        const cr = r * 0.30;
+        const cGrad = ctx.createRadialGradient(cx - cr * 0.2, cy - cr * 0.2, cr * 0.1, cx, cy, cr);
+        cGrad.addColorStop(0, "#ffe47a");
+        cGrad.addColorStop(0.55, "#f39c1f");
+        cGrad.addColorStop(1, "#a65508");
+        ctx.fillStyle = cGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tiny bright pollen dots
+        ctx.fillStyle = "#fff1a8";
+        for (let k = 0; k < 9; k++) {
+          const a = (k / 9) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(a) * cr * 0.48, cy + Math.sin(a) * cr * 0.48, Math.max(1.1, cr * 0.11), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawGoldenRibbon(kx, ky, unit, alpha) {
+        if (alpha <= 0.01) return;
+        const s = unit * alpha;
+        ctx.save();
+
+        // Ribbon tails
+        [[-1, "#c87226", "#f2b668"], [1, "#b4601b", "#e8a556"]].forEach(([side, fill, stroke]) => {
+          ctx.beginPath();
+          ctx.moveTo(kx + side * 0.04 * s, ky + 0.03 * s);
+          ctx.quadraticCurveTo(kx + side * 0.26 * s, ky + 0.34 * s, kx + side * 0.38 * s, ky + 0.68 * s);
+          ctx.lineTo(kx + side * 0.25 * s, ky + 0.61 * s);
+          ctx.lineTo(kx + side * 0.19 * s, ky + 0.72 * s);
+          ctx.quadraticCurveTo(kx + side * 0.10 * s, ky + 0.36 * s, kx - side * 0.02 * s, ky + 0.06 * s);
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 1.4;
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Bow loops
+        [-1, 1].forEach((side) => {
+          const grad = ctx.createLinearGradient(kx, ky - 0.22 * s, kx + side * 0.46 * s, ky + 0.18 * s);
+          grad.addColorStop(0, "#ffd48d");
+          grad.addColorStop(0.5, "#e68e35");
+          grad.addColorStop(1, "#a65412");
+
+          ctx.beginPath();
+          ctx.moveTo(kx, ky);
+          ctx.bezierCurveTo(kx + side * 0.22 * s, ky - 0.32 * s, kx + side * 0.54 * s, ky - 0.20 * s, kx + side * 0.47 * s, ky + 0.09 * s);
+          ctx.bezierCurveTo(kx + side * 0.42 * s, ky + 0.24 * s, kx + side * 0.18 * s, ky + 0.16 * s, kx, ky + 0.04 * s);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.strokeStyle = "#ffe0a6";
+          ctx.lineWidth = 1.5;
+          ctx.fill();
+          ctx.stroke();
+
+          // Inner shadow fold
+          ctx.beginPath();
+          ctx.moveTo(kx + side * 0.05 * s, ky + 0.01 * s);
+          ctx.quadraticCurveTo(kx + side * 0.28 * s, ky - 0.10 * s, kx + side * 0.35 * s, ky + 0.04 * s);
+          ctx.quadraticCurveTo(kx + side * 0.22 * s, ky + 0.10 * s, kx + side * 0.05 * s, ky + 0.03 * s);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(110, 48, 8, 0.55)";
+          ctx.fill();
+        });
+
+        // Center satin knot
+        const kGrad = ctx.createRadialGradient(kx - 0.03 * s, ky - 0.03 * s, 2, kx, ky, 0.11 * s);
+        kGrad.addColorStop(0, "#ffe8b0");
+        kGrad.addColorStop(0.6, "#eba043");
+        kGrad.addColorStop(1, "#9c4e12");
+        ctx.fillStyle = kGrad;
+        ctx.beginPath();
+        ctx.ellipse(kx, ky, 0.105 * s, 0.088 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#ffebb8";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawDaisyBouquet(timeSec, modeTime) {
+        const cx = W * 0.5;
+        const unit = Math.min(W * 0.42, H * 0.26);
+        const knotX = cx;
+        const knotY = H * 0.55;
+
+        const stemGrow = Math.min(1, modeTime / 1.15);
+        const ribbonGrow = Math.max(0, Math.min(1, (modeTime - 0.55) / 0.75));
+
+        // Ambient warm bouquet aura
+        const aura = ctx.createRadialGradient(cx, knotY - unit * 0.58, 10, cx, knotY - unit * 0.58, unit * 1.18);
+        aura.addColorStop(0, "rgba(255, 208, 118, 0.18)");
+        aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(cx, knotY - unit * 0.58, unit * 1.18, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stems & leaves
+        daisyLayout.forEach((d, idx) => {
+          const fx = cx + d.ox * unit;
+          const fy = knotY + d.oy * unit;
+          const bottomX = knotX - d.ox * unit * 0.22 + Math.sin(idx * 1.7) * 5;
+          const bottomY = knotY + unit * 0.78 + (idx % 3) * 6;
+
+          const curX = bottomX + (fx - bottomX) * stemGrow;
+          const curY = bottomY + (fy - bottomY) * stemGrow;
+          const ctrlX = knotX + (idx - 5) * 1.8;
+
+          ctx.beginPath();
+          ctx.moveTo(bottomX, bottomY);
+          ctx.quadraticCurveTo(ctrlX, knotY, curX, curY);
+          ctx.strokeStyle = idx % 2 === 0 ? "#2e6d32" : "#3f8c44";
+          ctx.lineWidth = Math.max(2.5, unit * 0.019);
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          if (stemGrow > 0.65 && idx % 2 === 0) {
+            const side = d.ox < 0 ? -1 : 1;
+            const lx = knotX + side * unit * (0.14 + (idx % 3) * 0.06);
+            const ly = knotY - unit * (0.18 + (idx % 4) * 0.07);
+            ctx.beginPath();
+            ctx.moveTo(knotX + side * 4, ly + unit * 0.11);
+            ctx.quadraticCurveTo(lx + side * unit * 0.18, ly - unit * 0.04, lx + side * unit * 0.22, ly - unit * 0.14);
+            ctx.quadraticCurveTo(lx + side * unit * 0.05, ly - unit * 0.10, knotX + side * 4, ly + unit * 0.11);
+            ctx.fillStyle = "#255d29";
+            ctx.strokeStyle = "#4fa854";
+            ctx.lineWidth = 1;
+            ctx.fill();
+            ctx.stroke();
+          }
+        });
+
+        // Golden Ribbon
+        drawGoldenRibbon(knotX, knotY, unit, ribbonGrow);
+
+        // Blooming Daisies
+        daisyLayout.forEach((d, idx) => {
+          const bloom = Math.max(0, Math.min(1, (modeTime - (0.65 + d.delay)) / 0.72));
+          const sway = Math.sin(timeSec * 1.5 + idx * 0.8) * 3.8;
+          const fx = cx + d.ox * unit;
+          const fy = knotY + d.oy * unit;
+          drawDaisy(fx, fy, d.rad * unit, bloom, sway);
+        });
+      }
+
+      // =====================================================
+      // 6. MAIN ANIMATION LOOP
+      // =====================================================
+      let activeMode = "rose";
+      let startTimestamp = performance.now();
+      let modeStartTimestamp = performance.now();
+
+      function render(now) {
+        const timeSec = (now - startTimestamp) * 0.001;
+        const modeTime = (now - modeStartTimestamp) * 0.001;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. Twinkling Starry Sky
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          const tw = 0.25 + 0.75 * ((Math.sin(timeSec * st.speed + st.phase) + 1) * 0.5);
+          ctx.fillStyle = `rgba(255, 245, 232, ${tw.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Active Flower Scene
+        if (activeMode === "rose") {
+          draw3DRose(timeSec, modeTime);
+        } else {
+          drawDaisyBouquet(timeSec, modeTime);
+        }
+
+        // 3. Rising Floating Hearts
+        for (let i = 0; i < floatingHearts.length; i++) {
+          const h = floatingHearts[i];
+          h.y -= h.speed;
+          const hx = h.x + Math.sin(timeSec * 1.4 + h.phase) * h.sway;
+          if (h.y < -30) {
+            Object.assign(h, createFloatingHeart(false));
+          }
+          drawHeartShape(hx, h.y, h.size, h.color, h.alpha);
+        }
+
+        // 4. Stardust Pointer Trail
+        for (let i = trailParticles.length - 1; i >= 0; i--) {
+          const tr = trailParticles[i];
+          tr.y += tr.vy;
+          tr.life -= 0.032;
+          if (tr.life <= 0) {
+            trailParticles.splice(i, 1);
+            continue;
+          }
+          drawHeartShape(tr.x, tr.y, tr.size * tr.life, tr.color, tr.life * 0.8);
+        }
+
+        // 5. Click Burst Hearts
+        for (let i = burstHearts.length - 1; i >= 0; i--) {
+          const b = burstHearts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.09;
+          b.life -= b.decay;
+          if (b.life <= 0) {
+            burstHearts.splice(i, 1);
+            continue;
+          }
+          drawHeartShape(b.x, b.y, b.size * (0.4 + 0.6 * b.life), b.color, b.life, b.rot);
+        }
+
+        // 6. Floating Romantic Words
+        ctx.save();
+        ctx.font = "700 15px 'Noto Sans Ethiopic', sans-serif";
+        ctx.textAlign = "center";
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+          const ft = floatingTexts[i];
+          ft.y += ft.vy;
+          ft.life -= 0.015;
+          if (ft.life <= 0) {
+            floatingTexts.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = ft.life;
+          ctx.fillStyle = "#ffe5ee";
+          ctx.shadowColor = "rgba(255, 77, 121, 0.8)";
+          ctx.shadowBlur = 10;
+          ctx.fillText(ft.text, ft.x, ft.y);
+        }
+        ctx.restore();
+
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+
+      // =====================================================
+      // 7. INTERACTIONS & CONTROLS
+      // =====================================================
+      const introOverlay = document.getElementById("intro-overlay");
+      const openBtn = document.getElementById("open-btn");
+      const soundToggle = document.getElementById("sound-toggle");
+      const modeRoseBtn = document.getElementById("mode-rose");
+      const modeBouquetBtn = document.getElementById("mode-bouquet");
+      const openLetterBtn = document.getElementById("open-letter");
+      const closeLetterBtn = document.getElementById("close-letter");
+      const letterModal = document.getElementById("letter-modal");
+      const loveRainBtn = document.getElementById("love-rain-btn");
+
+      openBtn.addEventListener("click", () => {
+        startRomanticMusic();
+        playHarpSparkle(3);
+        introOverlay.classList.add("hidden");
+        modeStartTimestamp = performance.now();
+        spawnBurst(W * 0.5, H * 0.45, 24, true);
+        updateTypewriter();
+      });
+
+      soundToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        initAudio();
+        isMuted = !isMuted;
+        soundToggle.textContent = isMuted ? "🔇 ድምጽ: ጠፍቷል" : "🎵 ድምጽ: በርቷል";
+        if (!isMuted && !musicPlaying) {
+          startRomanticMusic();
+        }
+      });
+
+      modeRoseBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (activeMode !== "rose") {
+          activeMode = "rose";
+          modeStartTimestamp = performance.now();
+          modeRoseBtn.classList.add("active");
+          modeBouquetBtn.classList.remove("active");
+          playHarpSparkle(2);
+          spawnBurst(W * 0.5, H * 0.42, 16, false);
+        }
+      });
+
+      modeBouquetBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (activeMode !== "bouquet") {
+          activeMode = "bouquet";
+          modeStartTimestamp = performance.now();
+          modeBouquetBtn.classList.add("active");
+          modeRoseBtn.classList.remove("active");
+          playHarpSparkle(2);
+          spawnBurst(W * 0.5, H * 0.46, 16, false);
+        }
+      });
+
+      openLetterBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        letterModal.classList.add("open");
+        letterModal.setAttribute("aria-hidden", "false");
+        playHarpSparkle(2);
+      });
+
+      function closeModal() {
+        letterModal.classList.remove("open");
+        letterModal.setAttribute("aria-hidden", "true");
+      }
+
+      closeLetterBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeModal();
+      });
+
+      letterModal.addEventListener("click", (e) => {
+        if (e.target === letterModal) closeModal();
+      });
+
+      loveRainBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeModal();
+        triggerLoveRain();
+      });
+
+      canvas.addEventListener("pointerdown", (e) => {
+        spawnBurst(e.clientX, e.clientY, 18, true);
+        playHarpSparkle(1);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (trailParticles.length < 40 && Math.random() < 0.35) {
+          trailParticles.push({
+            x: e.clientX + (Math.random() - 0.5) * 10,
+            y: e.clientY + (Math.random() - 0.5) * 10,
+            vy: -0.45 - Math.random() * 0.6,
+            size: 5 + Math.random() * 5,
+            life: 1,
+            color: Math.random() < 0.5 ? "#ffd57e" : "#ff85a2"
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
